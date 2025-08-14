@@ -1,71 +1,99 @@
 import React from 'react';
 import {
   View,
-  Text,
   StyleSheet,
-  ImageBackground,
+  Image
 } from 'react-native';
 import { useGame } from '../context/game';
-import { Button } from '../components/button';
+import { Button, useTheme, Text } from 'react-native-paper';
 import { SCREENS } from '../config/constants';
-import { colors } from '../config/colors';
 import { useTypedNavigation } from '../utils/use-navigation';
-
-
-
-const Sign = ({
-  label,
-  onPress,
-}: {
-  label: string;
-  onPress: () => void;
-}) => {
-  return (
-    <Button label={label} onPress={onPress} />
-  );
-};
-
+import Logo from '../assets/logo.png';
+import SafeContainer from 'components/safe-container';
+import HomeFooter from 'components/home-footer';
 
 
 const HomeScreen = () => {
   const navigation = useTypedNavigation();
-  const { language } = useGame();
+  const theme = useTheme();
+  const { mode } = useGame();
+
+  const startGame = () => {
+    if (mode === 'ROAST') {
+      navigation.navigate(SCREENS.ROAST);
+    } else {
+      navigation.navigate(SCREENS.DILEMMA)
+    }
+  }
 
   return (
-    <ImageBackground
-      style={styles.bg}
-      resizeMode="repeat"
-    >
+    <SafeContainer style={styles.bg}>
 
-      <View style={styles.titleContainer}>
-        <Text style={styles.title}>
-          Hot Seat
-        </Text>
-        <Text style={styles.title}>
-          🔥
-        </Text>
-      </View>
+      <Image source={Logo} style={styles.logo} />
 
 
       <View style={styles.signpostWrapper}>
 
-        <View style={styles.pole} />
-
         <View style={styles.signs}>
-          <Sign label="😈 Let's Play" onPress={() => navigation.navigate(SCREENS.PROMPT)} />
-          <Sign
-            label={`🌐 Language: ${language}`}
-            onPress={() => navigation.navigate(SCREENS.LANGUAGE)}
-          />
-          {/* <Sign
-            label={`🎭 Moods`}
-            onPress={() => navigation.navigate(SCREENS.MOODS)}
-          /> */}
-          <Sign label="💌 Feedback" onPress={() => navigation.navigate(SCREENS.FEEDBACK)} />
+          <Button
+            mode="contained"
+            onPress={startGame}
+            style={{
+              backgroundColor: theme.colors.secondary,
+              borderRadius: 50,
+              paddingVertical: 8,
+              minWidth: 200,
+            }}
+          >
+            <Text variant="titleLarge">Start Game</Text>
+          </Button>
+          <Button
+            mode="outlined"
+            onPress={() => navigation.navigate(SCREENS.MODE)}
+            style={{
+              minWidth: 200,
+              borderRadius: 50,
+              borderWidth: 2,
+              borderColor: theme.colors.primary, // default to brand red
+            }}
+            labelStyle={{ fontSize: 16, fontWeight: '700' }}
+            textColor={theme.colors.onSurface}
+          >
+            Mode: {mode === 'ROAST' ? 'Roast Roulette' : 'Decision Dilemma'}
+          </Button>
+
+          {
+            mode === 'ROAST' &&
+            <Button
+              mode="outlined"
+              onPress={() => navigation.navigate(SCREENS.PLAYERS)}
+              style={{
+                minWidth: 200,
+                borderRadius: 50,
+                borderWidth: 2,
+                borderColor: theme.colors.tertiary, // default to brand red
+              }}
+              labelStyle={{ fontSize: 16, fontWeight: '700' }}
+              textColor={theme.colors.onSurface}
+            >
+              Players
+            </Button>
+          }
+
+          <Button
+            onPress={() => navigation.navigate(SCREENS.FEEDBACK)}
+            labelStyle={{ fontSize: 16, fontWeight: '700' }}
+            textColor={theme.colors.onSurface}
+          >
+            Feedback
+          </Button>
           {/* <Sign label="☕ Buy us a coffee" onPress={() => console.log('Support')} /> */}
         </View>
       </View>
-    </ImageBackground>
+
+      <HomeFooter />
+
+    </SafeContainer>
   );
 };
 
@@ -74,37 +102,25 @@ export default HomeScreen;
 const styles = StyleSheet.create({
   bg: {
     flex: 1,
-    backgroundColor: colors.background,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
   },
-  titleContainer: {
-    marginBottom: 50,
-    alignItems: 'center'
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: '700',
-    textAlign: 'center',
+  logo: {
+    marginTop: 40,
+    width: '70%',
+    maxHeight: 70,
+    resizeMode: 'contain',
+    // borderWidth: 1
   },
   signpostWrapper: {
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
-  },
-  pole: {
-    position: 'absolute',
-    top: -20,
-    width: 6,
-    height: '140%',
-    backgroundColor: colors.pole,
-    borderRadius: 4,
-    zIndex: 1,
-    opacity: 0.5
+    flex: 1,
+    // borderWidth: 1
   },
   signs: {
     alignItems: 'center',
     gap: 16,
-    zIndex: 2
   }
 });

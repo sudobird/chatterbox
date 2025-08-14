@@ -1,7 +1,11 @@
 export type RootStackParamList = {
   Home: undefined;
   Prompt: undefined;
+  Roast: undefined;
+  RoastRouletteSettings: undefined;
   Language: undefined;
-  Moods: undefined;
   Feedback: undefined;
+  Mode: undefined;
+  Players: undefined;
+  Dilemma: undefined;
 };

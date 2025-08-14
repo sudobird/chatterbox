@@ -32,7 +32,7 @@ export const HotSeatSelec = ({ onClose }: { onClose: () => void }) => {
     >
       <View style={styles.modalOverlay}>
         <View style={styles.modalContainer}>
-          <Text style={styles.modalTitle}>Change Hot Seat 🔥</Text>
+          <Text style={styles.modalTitle}>Set Hot Seat 🔥</Text>
           <TextInput
             value={tempName}
             onChangeText={setTempName}

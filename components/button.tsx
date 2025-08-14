@@ -53,5 +53,6 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 18,
     color: colors.buttonText,
+    // fontFamily: 'FancyFont',
   },
 });

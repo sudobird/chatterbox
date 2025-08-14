@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
-import { Text, StyleSheet, Animated } from 'react-native';
+import { StyleSheet, Animated } from 'react-native';
 import type { TPrompt } from '../config/types';
+import { useTheme, Text } from 'react-native-paper';
 import { PROMPT_TYPES } from '../config/constants';
 
 type Props = {
@@ -10,22 +11,19 @@ type Props = {
 
 
 export const PromptCard = ({ prompt, hotSeatName }: Props) => {
+  const theme = useTheme();
   const scale = useRef(new Animated.Value(0.8)).current;
   const opacity = useRef(new Animated.Value(0)).current;
   const translateY = useRef(new Animated.Value(10)).current;
 
-  const interpolatedText = prompt?.text?.replace(
-    /{name}/gi,
-    hotSeatName || '_____'
-  );
+  // Split text into parts so we can highlight the name
+  const parts = prompt?.text?.split(/{name}/gi) ?? [];
 
   useEffect(() => {
-    // Reset values
     scale.setValue(0.8);
     opacity.setValue(0);
     translateY.setValue(10);
 
-    // Animate all together
     Animated.parallel([
       Animated.spring(scale, {
         toValue: 1,
@@ -50,18 +48,26 @@ export const PromptCard = ({ prompt, hotSeatName }: Props) => {
     <Animated.View
       style={[
         styles.card,
-        {
-          opacity,
-          transform: [{ translateY }],
-        },
+        { opacity, transform: [{ translateY }] },
       ]}
     >
       <Animated.View style={[styles.emojiWrapper, { transform: [{ scale }] }]}>
-        <Text style={styles.emoji}>{prompt.emoji}</Text>
+        <Text style={styles.emoji}>{PROMPT_TYPES[prompt.type].emoji}</Text>
         <Text style={styles.type}>{PROMPT_TYPES[prompt.type].label}</Text>
       </Animated.View>
 
-      <Text style={styles.promptText}>{interpolatedText}</Text>
+      <Text style={styles.promptText}>
+        {parts.map((part, idx) => (
+          <React.Fragment key={idx}>
+            {part}
+            {idx < parts.length - 1 && (
+              <Text style={{ color: theme.colors.primary, fontWeight: '600' }}>
+                {hotSeatName || '_____'}
+              </Text>
+            )}
+          </React.Fragment>
+        ))}
+      </Text>
     </Animated.View>
   );
 };

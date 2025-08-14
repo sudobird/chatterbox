@@ -13,3 +13,14 @@ export type TPrompt = {
   tags: Array<TMoodKeys>;
   lang: string;
 };
+
+export type TDilemma = {
+  id: string;
+  essence: string;         // short theme
+  conflict: string;        // main line you display
+  description?: string;    // optional subtext
+  emoji?: string;          // e.g., 🤔
+  tags?: TMoodKeys[];      // reuse moods if you want filtering later
+};
+
+export type TMode = 'ROAST' | 'DILEMMA';

@@ -3,9 +3,13 @@ import type { RootStackParamList } from './navigation-types';
 export const SCREENS: { [K: string]: keyof RootStackParamList } = {
   HOME: 'Home',
   PROMPT: 'Prompt',
+  ROAST: 'Roast',
+  ROAST_ROULETTE_SETTINGS: 'RoastRouletteSettings',
   LANGUAGE: 'Language',
-  MOODS: 'Moods',
-  FEEDBACK: 'Feedback'
+  FEEDBACK: 'Feedback',
+  MODE: 'Mode',
+  PLAYERS: 'Players',
+  DILEMMA: 'Dilemma'
 };
 
 
@@ -52,12 +56,12 @@ export const MOODS = {
 export const PROMPT_TYPES = {
   fillIn: {
     label: "Answer this!",
-    emoji: "📝",
+    emoji: "🤔",
     description: "Answer open-ended or rapid-fire prompts about the hot seat player.",
   },
   roast: {
     label: "Roast Time!",
-    emoji: "🔥",
+    emoji: "😈",
     description: "Roast {name} in a specific way — guided, not open-ended.",
   },
   mimic: {
@@ -72,17 +76,17 @@ export const PROMPT_TYPES = {
   },
   mostLikely: {
     label: "Who's most likely?",
-    emoji: "📊",
+    emoji: "😏",
     description: "Vote who in the group is most likely to fit the scenario.",
   },
   rank: {
     label: "Rank them!",
-    emoji: "🧮",
+    emoji: "👑",
     description: "Rank group members or traits based on the prompt.",
   },
   chooseOne: {
     label: "Choose One!",
-    emoji: "🤔",
+    emoji: "☝️",
     description: "Pick between two tough or funny choices.",
   },
 } as const;

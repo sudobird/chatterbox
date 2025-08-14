@@ -1,37 +1,42 @@
 {
   "expo": {
-    "name": "Hot Seat",
-    "slug": "hot-seat",
+    "name": "Chatterbox",
+    "slug": "chatterbox",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/app-icon.jpg",
+    "icon": "./assets/icon.jpg",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash.jpg",
+      "image": "./assets/icon.jpg",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#FFF5E1"
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.sudobird.hotseat",
+      "bundleIdentifier": "com.sudobird.chatterbox",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/app-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/icon.jpg",
+        "backgroundColor": "#faf8f0"
       },
+      "softwareKeyboardLayoutMode": "resize",
       "edgeToEdgeEnabled": true
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
+    "plugins": [
+      "expo-font"
+    ],
+    "owner": "smiles.aayush",
     "extra": {
       "eas": {
-        "projectId": "c05a0d18-dee3-4213-8ad4-6e9fe8b08e14"
+        "projectId": "0fae4c8f-97aa-4734-8e4f-e670a7e23fc2"
       }
     }
   }
