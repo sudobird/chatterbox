@@ -36,7 +36,7 @@ export default function HomeFooter() {
           accessibilityLabel="How to play"
         />
         {/* Coffee (bottom-right) */}
-        < IconButton
+        {/* < IconButton
           icon="coffee"
           size={22}
           style={
@@ -47,7 +47,7 @@ export default function HomeFooter() {
           iconColor={theme.colors.onSecondary}
           onPress={() => { Haptics.selectionAsync(); setShowCoffee(true); }}
           accessibilityLabel="Support us"
-        />
+        /> */}
       </View >
 
       {/* Info Modal */}
