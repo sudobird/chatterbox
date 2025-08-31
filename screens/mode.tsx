@@ -2,12 +2,13 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Card, Text, useTheme } from 'react-native-paper';
 import * as Haptics from 'expo-haptics';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import SafeContainer from 'components/safe-container';
+import AppHeader from 'components/app-header';
+import GoBack from 'components/go-back';
 import { useTypedNavigation } from '../utils/use-navigation';
 import { useGame } from '../context/game';
 import { TMode } from 'config/types';
 import { SCREENS } from 'config/constants';
-import { withAlpha } from 'utils/common';
 
 
 const copy: Record<TMode, { title: string; emoji: string; blurb: string }> = {
@@ -27,13 +28,12 @@ export default function ModesScreen() {
   };
 
   return (
-    <SafeAreaView
-      edges={['top', 'right', 'left', 'bottom']}
-      style={[styles.safe, { backgroundColor: theme.colors.background }]}
-    >
-      <Text variant="headlineMedium" style={styles.header}>
-        Choose a Mode
-      </Text>
+    <SafeContainer>
+      <AppHeader>
+        <GoBack />
+        <Text variant="titleLarge">Choose Mode</Text>
+        <View />
+      </AppHeader>
 
       <View style={styles.list}>
         {(['ROAST', 'DILEMMA'] as TMode[]).map((m) => {
@@ -47,15 +47,13 @@ export default function ModesScreen() {
                 styles.card,
                 {
                   backgroundColor: active
-                    ? withAlpha(theme.colors.secondary, 0.08)
-                    : theme.colors.background,
-                  borderColor: active ? theme.colors.primary : 'rgba(0,0,0,0.06)',
+                    ? theme.colors.secondary
+                    : theme.colors.background
                 },
               ]}
-              elevation={active ? 3 : 1}
             >
               <Card.Content style={styles.content}>
-                <Text variant="headlineSmall" >
+                <Text variant="headlineSmall">
                   {copy[m].emoji} {copy[m].title}
                 </Text>
                 <Text style={{ opacity: 0.7, marginTop: 6 }}>
@@ -66,17 +64,15 @@ export default function ModesScreen() {
           );
         })}
       </View>
-    </SafeAreaView>
+    </SafeContainer>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, padding: 20, paddingTop: 30 },
-  header: { textAlign: 'center', marginBottom: 8 },
   list: { gap: 12, marginTop: 8, flex: 1, justifyContent: 'center' },
   card: {
     borderRadius: 18,
-    borderWidth: 1.5,
+    borderWidth: 0,
   },
   content: { gap: 4, paddingVertical: 16 },
 });

@@ -22,10 +22,11 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.jpg",
-        "backgroundColor": "#faf8f0"
+        "backgroundColor": "#FFF5E1"
       },
       "softwareKeyboardLayoutMode": "resize",
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.sudobird.chatterbox"
     },
     "web": {
       "favicon": "./assets/favicon.png"
