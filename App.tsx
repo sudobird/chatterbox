@@ -33,7 +33,7 @@ export default function App() {
     <PaperProvider theme={ChatterBoxTheme}>
       <GameProvider>
         <NavigationContainer>
-          <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Navigator id={undefined} screenOptions={{ headerShown: false }}>
             <Stack.Screen name="Home" component={HomeScreen} />
             <Stack.Screen name="Mode" component={ModesScreen} />
             <Stack.Screen name="Players" component={PlayersScreen} />
