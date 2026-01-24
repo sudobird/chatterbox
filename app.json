@@ -4,11 +4,11 @@
     "slug": "chatterbox",
     "version": "1.0.1",
     "orientation": "portrait",
-    "icon": "./assets/icon.jpg",
+    "icon": "./assets/square_icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/icon.jpg",
+      "image": "./assets/square_icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#FFF5E1"
     },
@@ -21,7 +21,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/icon.jpg",
+        "foregroundImage": "./assets/square_icon.png",
         "backgroundColor": "#FFF5E1"
       },
       "softwareKeyboardLayoutMode": "resize",
