@@ -8,4 +8,10 @@ export type RootStackParamList = {
   Mode: undefined;
   Players: undefined;
   Dilemma: undefined;
+
+  // Taboo
+  TabooSetup: undefined;
+  TabooReady: undefined;
+  TabooPlay: undefined;
+  TabooResults: undefined;
 };

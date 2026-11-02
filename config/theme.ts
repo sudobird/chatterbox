@@ -27,7 +27,7 @@ export const ChatterBoxTheme: MD3Theme = {
     onSurface: '#222831',
 
     // 🩵 Accent (optional)
-    tertiary: '#6BCB77'     // Mint green
+    tertiary: '#6BCB77',     // Mint green
   },
   fonts: configureFonts({
     config: customFonts

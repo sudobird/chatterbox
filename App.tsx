@@ -17,6 +17,8 @@ import { RootStackParamList } from './config/navigation-types';
 import FancyFont from './assets/WinkySans-VariableFont_wght.ttf';
 import { PaperProvider } from 'react-native-paper';
 import { ChatterBoxTheme } from './config/theme';
+import TabooStack from 'screens/taboo/taboo-stack';
+
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -41,6 +43,7 @@ export default function App() {
             <Stack.Screen name="RoastRouletteSettings" component={RoastRouletteSettings} />
             <Stack.Screen name="Dilemma" component={DecisionDilemmaScreen} />
             <Stack.Screen name="Feedback" component={FeedbackScreen} />
+            <Stack.Screen name="TabooSetup" component={TabooStack} />
           </Stack.Navigator>
         </NavigationContainer>
       </GameProvider>

@@ -48,6 +48,18 @@ const HomeScreen = () => {
             <Text variant="titleLarge">Start Game</Text>
           </Button>
           <Button
+            mode="contained"
+            onPress={() => navigation.navigate(SCREENS.TABOO_SETUP)}
+            style={{
+              backgroundColor: theme.colors.secondary,
+              borderRadius: 50,
+              paddingVertical: 8,
+              minWidth: 200,
+            }}
+          >
+            <Text variant="titleLarge">Taboo</Text>
+          </Button>
+          <Button
             mode="outlined"
             onPress={() => navigation.navigate(SCREENS.MODE)}
             style={{

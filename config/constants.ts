@@ -9,7 +9,11 @@ export const SCREENS: { [K: string]: keyof RootStackParamList } = {
   FEEDBACK: 'Feedback',
   MODE: 'Mode',
   PLAYERS: 'Players',
-  DILEMMA: 'Dilemma'
+  DILEMMA: 'Dilemma',
+  TABOO_SETUP: 'TabooSetup',
+  TABOO_READY: 'TabooReady',
+  TABOO_PLAY: 'TabooPlay',
+  TABOO_RESULTS: 'TabooResults',
 };
 
 
